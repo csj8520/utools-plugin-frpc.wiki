@@ -1,4 +1,5 @@
 ## 我的 `frp` 服务端配置
+> 更多配置请参考官方文档： https://gofrp.org/docs/reference/server-configures/
 ### frps.ini
 ```ini
 [common]

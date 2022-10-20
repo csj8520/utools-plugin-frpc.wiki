@@ -26,7 +26,7 @@ log_level = info
 log_max_days = 7
 ```
 
-## nginx
+### nginx
 ```conf
 server {
   server_name frp.domain.com;

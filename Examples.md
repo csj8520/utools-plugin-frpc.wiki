@@ -1,5 +1,6 @@
-## 我的 `frp` 服务端配置
+## Frps 服务端配置
 > 更多配置请参考官方文档： https://gofrp.org/docs/reference/server-configures/
+
 ### frps.ini
 ```ini
 [common]
@@ -69,3 +70,46 @@ server {
   }
 }
 ```
+
+## Frpc 客户端配置
+![image](https://user-images.githubusercontent.com/39072685/196844826-7cd01866-db80-4a15-b6fa-d7a64ff6440d.png)
+![image](https://user-images.githubusercontent.com/39072685/196844849-57bae007-8175-4b9e-9e7f-cce557855054.png)
+
+### 生成的 frpc.ini 文件
+```ini
+[common]
+server_addr=frp.domain.com
+server_port=7000
+token=password
+user=Frpc 客户端
+
+[ssh]
+type=tcp
+local_ip=192.168.8.5
+local_port=22
+use_encryption=true
+use_compression=true
+remote_port=8888
+
+[jenkins]
+type=http
+local_ip=192.168.8.5
+local_port=8080
+use_compression=true
+use_encryption=true
+subdomain=jenkins
+
+[dev]
+type=http
+local_ip=127.0.0.1
+local_port=5173
+use_encryption=true
+use_compression=true
+subdomain=dev
+```
+
+### 启动成功后，以下地址可以在局域网外访问
+- ssh -p 8888 root@frp.domain.com
+- https://jenkins.frp.domain.com
+- https://dev.frp.domain.com
+
